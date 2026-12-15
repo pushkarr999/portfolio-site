@@ -1,6 +1,6 @@
 # Portfolio website: design
 
-Date: 2026-12-15 · Status: **draft, waiting for owner approval** · Owner: Pushkar Sutar
+Date: 2026-12-15 · Status: **open questions answered (section 11); next step is the implementation plan** · Owner: Pushkar Sutar
 
 ## 1. Intent
 
@@ -107,14 +107,15 @@ Things to get right:
 ## 10. Hosting and review
 
 - Static build deployed to **Cloudflare Pages** (free). Custom domain later.
-- **Review loop:** the owner reviews on their phone through Switchboard. Switchboard's Preview tab currently **can't show servers on the laptop** (the tailnet policy has no hub → machine grant), so use Cloudflare Pages preview URLs for review, or fix Switchboard preview first (owner's choice, section 11).
+- **Review loop:** the owner reviews on their phone through Switchboard. Switchboard's Preview tab currently **can't show servers on the laptop** (the tailnet policy has no hub → machine grant), The owner chose to fix Switchboard Preview (section 11). Cloudflare Pages preview URLs are the fallback until then.
+- When running the dev server for review, bind it so the hub can reach it (for example `astro dev --host`), since the default is localhost only.
 
-## 11. Open questions for the owner
+## 11. Owner's answers (2026-12-15)
 
-1. **Contact email** to show publicly. Phone number: not shown (Claude's call).
-2. **Portfolio repo public or private?** Claude's pick: public, since the code itself is a small proof of quality.
-3. **Photo:** include a headshot or not?
-4. **Review path:** Cloudflare Pages preview deploys (the owner logs in to Cloudflare once), or fix Switchboard Preview first?
+1. **Contact email:** `pushkarsutar1@gmail.com`, shown publicly. Phone number: not shown (Claude's call).
+2. **Portfolio repo:** **public**. So nothing private goes in the repo either (section 5 applies to the code and git history, not just the site).
+3. **Photo:** **yes**, the owner's LinkedIn photo. LinkedIn blocks automated downloads, so the owner sends the image file (for example as an upload in a Switchboard chat). Until then the layout uses a placeholder of the same size. Ship it resized and compressed (WebP/AVIF), with alt text.
+4. **Review path:** **fix Switchboard Preview**. Claude describes the problem and the fix; the owner makes the change and deploys it from the A1 server. Until that's live, review falls back to Cloudflare Pages preview URLs.
 
 ## 12. Left to the builder
 
