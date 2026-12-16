@@ -50,7 +50,7 @@ describe('nothing private is published', () => {
   });
 
   it.skipIf(!existsSync(dist))('the only email address published is the public one', () => {
-    const allowed = new Set([site.email]);
+    const allowed = new Set<string>([site.email]);
     const other = scanned().flatMap((f) =>
       [...read(f).matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)].map((m) => m[0]).filter((e) => !allowed.has(e)).map((e) => `${f}: ${e}`),
     );
