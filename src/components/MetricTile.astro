@@ -3,7 +3,7 @@ import { getMetric } from '../data/metrics';
 interface Props { k: string; compact?: boolean }
 const { k, compact = false } = Astro.props;
 const m = getMetric(k);
-// Keep short values like "2.3 GB" on one line; let longer phrases wrap.
+// Keep short values (a number and a unit) on one line; let longer phrases wrap.
 const tight = (v: string) => (v.length <= 9 ? v.replaceAll(' ', '\u00a0') : v);
 ---
 <div class:list={['tile', { compact }]}>
