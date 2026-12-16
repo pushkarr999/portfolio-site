@@ -1,0 +1,60 @@
+---
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../layouts/Base.astro';
+
+const sizeOf = (file: string) => `${Math.round(statSync(join(process.cwd(), 'public', 'resume', file)).size / 1024)} KB`;
+
+const versions = [
+  {
+    title: 'AI Engineer',
+    blurb: 'Leads with the MCP server, AI dashboards and agent tooling. This is the default.',
+    files: [
+      { label: '1 page', file: 'pushkar-sutar-ai-engineer.pdf' },
+      { label: 'Detailed, 2 pages', file: 'pushkar-sutar-ai-engineer-detailed.pdf' },
+    ],
+  },
+  {
+    title: 'Software Engineer',
+    blurb: 'Leads with backend performance, full-stack product work and team leadership.',
+    files: [
+      { label: '1 page', file: 'pushkar-sutar-software-engineer.pdf' },
+      { label: 'Detailed, 2 pages', file: 'pushkar-sutar-software-engineer-detailed.pdf' },
+    ],
+  },
+];
+---
+<Base title="Resume" description="Download Pushkar Sutar's resume as a PDF: an AI Engineer version (the default) and a Software Engineer version, each in 1-page and detailed forms.">
+  <div class="wrap page">
+    <h1>Resume</h1>
+    <p class="lead muted">Two versions of the same facts, ordered for different roles.</p>
+    <div class="versions">
+      {versions.map((v) => (
+        <section aria-labelledby={v.title}>
+          <h2 id={v.title}>{v.title}</h2>
+          <p class="muted">{v.blurb}</p>
+          <ul>
+            {v.files.map((f) => (
+              <li>
+                <a href={`/resume/${f.file}`} download>Download {v.title} resume, {f.label}</a>
+                <span class="muted mono">PDF, {sizeOf(f.file)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--s-4) var(--s-7); }
+  .lead { margin: var(--s-3) 0 var(--s-6); }
+  .versions { display: grid; gap: var(--s-6); }
+  @media (min-width: 48rem) { .versions { grid-template-columns: 1fr 1fr; } }
+  section { border-top: 1px solid var(--border); padding-top: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
+  ul { list-style: none; padding: 0; display: grid; gap: var(--s-3); margin-top: var(--s-2); }
+  li { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); align-items: baseline; }
+  li a { padding-block: var(--s-1); }
+  li .mono { font-size: 0.8rem; }
+</style>
