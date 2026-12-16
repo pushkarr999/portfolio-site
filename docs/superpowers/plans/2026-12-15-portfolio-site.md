@@ -290,7 +290,7 @@ About: Headshot, short intro (Mumbai, ~3.5 years, AI Engineer focus), Timeline w
 - [ ] **Step 1: Write the failing/new tests.**
   - e2e, every route: `no horizontal overflow at 360px` (viewport 360×740: `document.documentElement.scrollWidth <= 360`); axe scan (`wcag2a, wcag2aa, wcag21aa`) has 0 violations; with `javaScriptEnabled: false` the h1 and nav still render; every internal `a[href^="/"]` on the page returns 200 (crawl, de-duplicated); every external link has `rel` including `noopener` if `target=_blank`.
   - unit guards (run after `npm run build`; skip with a message if `dist/` is missing), over all text files in `dist/`, `src/`, `public/robots.txt`:
-    - no match for `/\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/`, `/\.ts\.net\b/`, `/\[(PHONE|EMAIL|FILL)/`, `/\bBMAT\b/`, `/fine-?tun/i`, `/\bgranted\b/i`, `/\+91[\s-]?\d/`;
+    - no match for `/\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/`, `/\.ts\.net\b/`, `/\[(PHONE|EMAIL|FILL)/`, `/\bBMAT\b/`, `/fine-?tun/i`, `/\bgranted\b/i`, `/\+91[\s-]?\d/`; and no email address other than `site.email`;
     - `every github.com/pushkarr999/<repo> link is in PUBLIC_REPOS`;
     - `numbers come from the career notes`: when `CAREER_DIR` (default `~/projects/career`) exists, every number token `/\d[\d,.]*/` (commas stripped) in `src/content/**` and `src/data/**` appears in the concatenated text of `notes/*.md` + `resume/*.md` (commas stripped); skip otherwise. Allowlist only what can't be in the notes: `1200`, `630` (OG size) if they occur.
 - [ ] **Step 2:** Run `npm run build && npx vitest run && npx playwright test` → fix every failure in the code, not the tests (unless a test is wrong, in which case say why in the commit).

@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, extname } from 'node:path';
 import { PUBLIC_REPOS } from '../../src/data/projects';
+import { site } from '../../src/data/site';
 
 const root = join(import.meta.dirname, '../..');
 const TEXT = new Set(['.html', '.xml', '.txt', '.astro', '.ts', '.mdx', '.md', '.css', '.svg', '.json', '.js', '.mjs']);
@@ -46,6 +47,14 @@ describe('nothing private is published', () => {
       return banned.filter(([, re]) => re.test(text)).map(([name]) => `${f}: ${name}`);
     });
     expect(hits).toEqual([]);
+  });
+
+  it.skipIf(!existsSync(dist))('the only email address published is the public one', () => {
+    const allowed = new Set([site.email]);
+    const other = scanned().flatMap((f) =>
+      [...read(f).matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)].map((m) => m[0]).filter((e) => !allowed.has(e)).map((e) => `${f}: ${e}`),
+    );
+    expect(other).toEqual([]);
   });
 
   it.skipIf(!existsSync(dist))('every github.com/pushkarr999/<repo> link is in PUBLIC_REPOS', () => {
