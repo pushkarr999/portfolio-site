@@ -14,7 +14,7 @@ npm test             # unit tests and guards (run after a build for the dist/ gu
 npm run test:e2e     # Playwright: pages, meta, accessibility, layout, links
 ```
 
-Node 22 or newer.
+Node 22.23.4 or newer (Astro 7).
 
 ## Update content
 
@@ -35,4 +35,4 @@ Resume PDFs in `public/resume/` are generated from my resume Markdown (kept in a
 
 ## Deploy
 
-Cloudflare Pages, connected to this repository: build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION=22`. Set `SITE_URL` when the site moves to a custom domain.
+Cloudflare Pages, connected to this repository: build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION=24`. Name the Pages project `pushkarsutar` (the default site URL is `https://pushkarsutar.pages.dev`); with any other name or a custom domain, also set `SITE_URL`, or link previews and canonical URLs point to the wrong address.
