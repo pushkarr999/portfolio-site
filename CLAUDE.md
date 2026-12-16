@@ -8,4 +8,6 @@ Pushkar Sutar's personal portfolio site. The design is in `docs/superpowers/spec
 - The design was worked out in the **career** project chat on 2026-12-15.
 
 ## Status
-§11 questions answered on 2026-12-15 (public email, public repo, LinkedIn photo to be sent by the owner, review via a fixed Switchboard Preview). Next: write the implementation plan, then build. The repo is public: never commit IPs, tailnet names or other private material.
+v1 built on 2026-12-16 (plan: `docs/superpowers/plans/2026-12-15-portfolio-site.md`): all pages, 7 case studies, resume PDFs, OG images, guards; 16 unit + 126 e2e tests green, Lighthouse mobile 100s. Not deployed yet: needs a GitHub repo (the name `pushkarr999/portfolio` is taken by an old public repo) and Cloudflare Pages connected by the owner. Headshot pending: drop it in `src/assets/headshot.jpg`.
+
+Rules: the repo is public, so never commit IPs, tailnet names or other private material. The guards in `tests/unit/guards.test.ts` enforce this and check that every number appears in the career notes. Commit as `Pushkar Sutar <pushkarsutar1@gmail.com>`, with no Co-Authored-By lines.
