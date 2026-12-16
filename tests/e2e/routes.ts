@@ -8,4 +8,4 @@ export const WORK_IDS = [
   'ibex-atm-monitoring',
 ];
 
-export const ROUTES: string[] = ['/', '/work/', ...WORK_IDS.map((id) => `/work/${id}/`)];
+export const ROUTES: string[] = ['/', '/work/', '/about/', '/projects/', ...WORK_IDS.map((id) => `/work/${id}/`)];

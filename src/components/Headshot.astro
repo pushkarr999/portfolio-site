@@ -1,0 +1,38 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { size?: number }
+const { size = 160 } = Astro.props;
+
+// Drop the photo in src/assets as headshot.jpg/.jpeg/.png/.webp and it is used automatically.
+const found = import.meta.glob<{ default: ImageMetadata }>('../assets/headshot.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(found)[0]?.default;
+---
+{photo ? (
+  <Picture
+    src={photo}
+    formats={['avif', 'webp']}
+    widths={[size, size * 2]}
+    sizes={`${size}px`}
+    alt="Pushkar Sutar"
+    class="headshot"
+    style={`--size: ${size}px`}
+    loading="eager"
+  />
+) : (
+  <div class="headshot monogram" role="img" aria-label="Pushkar Sutar" style={`--size: ${size}px`}>
+    <span aria-hidden="true">PS</span>
+  </div>
+)}
+
+<style>
+  .headshot {
+    width: var(--size); height: var(--size); object-fit: cover; border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .monogram {
+    display: grid; place-items: center; background: var(--surface);
+    font-family: var(--font-mono); font-size: calc(var(--size) / 3.2); color: var(--muted);
+  }
+</style>

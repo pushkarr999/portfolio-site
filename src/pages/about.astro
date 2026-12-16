@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Headshot from '../components/Headshot.astro';
+import Timeline from '../components/Timeline.astro';
+import Prompt from '../components/Prompt.astro';
+import { site } from '../data/site';
+import { roles, earlier, education, leadership, employer } from '../data/career';
+import { recognition } from '../data/recognition';
+---
+<Base title="About" description="Pushkar Sutar: AI Division Lead at UtopiaTech (EazyIoT) in Mumbai, promoted three times in about three years. Career, education and recognition.">
+  <div class="wrap page">
+    <header class="intro">
+      <Headshot size={144} />
+      <div class="stack">
+        <Prompt cmd="cat about.md" />
+        <h1>About</h1>
+        <p class="lead">
+          I'm a software engineer in {site.location} with about three and a half years of experience across AI,
+          backend and frontend. I lead the AI division at {employer}, a no-code / low-code IoT platform.
+        </p>
+        <p>
+          I joined as a junior developer in 2023 and was promoted three times in about three years. I'm now looking
+          for AI engineer and full-stack roles.
+        </p>
+      </div>
+    </header>
+
+    <section class="section split" aria-labelledby="career">
+      <h2 id="career">Career at {employer}</h2>
+      <Timeline items={roles} detailed />
+    </section>
+
+    <section class="section split" aria-labelledby="earlier">
+      <h2 id="earlier">Before that</h2>
+      <ul class="plain">
+        {earlier.map((e) => (
+          <li>
+            <h3>{e.title}, {e.org}</h3>
+            <p class="muted mono">{e.period}</p>
+            <p>{e.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section split" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div>
+        <h3>{education.degree}, {education.school}</h3>
+        <p class="muted mono">{education.period} · {education.grade}</p>
+      </div>
+    </section>
+
+    <section class="section split" aria-labelledby="leadership">
+      <h2 id="leadership">Leadership</h2>
+      <ul class="bullets">{leadership.map((l) => <li>{l}</li>)}</ul>
+    </section>
+
+    <section class="section split" aria-labelledby="recognition">
+      <h2 id="recognition">Recognition</h2>
+      <ul class="plain">
+        {recognition.map((r) => <li><strong>{r.title}</strong> <span class="muted">{r.detail}</span></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--s-4) var(--s-6); }
+  .intro { display: grid; gap: var(--s-5); padding-bottom: var(--s-7); align-items: start; }
+  @media (min-width: 48rem) { .intro { grid-template-columns: auto minmax(0, 1fr); gap: var(--s-6); } }
+  .lead { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); }
+  .split { display: grid; gap: var(--s-4) var(--s-6); }
+  .split > h2 { margin-bottom: 0; }
+  @media (min-width: 48rem) { .split { grid-template-columns: 17rem minmax(0, 1fr); } }
+  .plain { list-style: none; padding: 0; display: grid; gap: var(--s-5); }
+  .plain strong { display: block; font-weight: 600; }
+  .bullets { padding-left: 1.2rem; display: grid; gap: var(--s-2); }
+  .bullets li::marker { color: var(--muted); }
+</style>
