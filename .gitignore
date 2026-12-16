@@ -4,4 +4,4 @@ dist/
 .superpowers/
 test-results/
 playwright-report/
-.env
+.env*
