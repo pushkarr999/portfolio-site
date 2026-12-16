@@ -1,7 +1,5 @@
 import { marked } from 'marked';
-import { createRequire } from 'node:module';
-import { dirname, join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fontUrl } from './fonts';
 
 /** Fills the contact placeholders in a career resume and refuses anything left unfilled. */
 export function prepareResume(md: string, opts: { email: string }): string {
@@ -11,12 +9,6 @@ export function prepareResume(md: string, opts: { email: string }): string {
   const left = out.match(/\[(PHONE|EMAIL|FILL)[^\]]*\]/);
   if (left) throw new Error(`Unfilled placeholder: ${left[0]}`);
   return out;
-}
-
-function fontUrl(pkg: string, file: string): string {
-  const require = createRequire(import.meta.url);
-  const dir = dirname(require.resolve(`${pkg}/package.json`));
-  return pathToFileURL(join(dir, 'files', file)).href;
 }
 
 /** A print-ready A4 HTML page for one resume. */

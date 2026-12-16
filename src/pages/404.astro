@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Prompt from '../components/Prompt.astro';
+---
+<Base title="Page not found" description="This page doesn't exist. Go back to the home page or browse the case studies." noindex>
+  <div class="wrap page">
+    <Prompt cmd="cd this-page" />
+    <p class="mono err">cd: no such file or directory</p>
+    <h1>404</h1>
+    <p>This page doesn't exist. It may have moved, or the link has a typo.</p>
+    <ul>
+      <li><a href="/">Go to the home page</a></li>
+      <li><a href="/work/">Browse the case studies</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--s-6) var(--s-8); display: grid; gap: var(--s-4); }
+  .err { color: var(--muted); font-size: 0.95rem; }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
+  li a { display: inline-block; padding-block: var(--s-1); }
+</style>
