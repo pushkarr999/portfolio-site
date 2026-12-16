@@ -1,7 +1,106 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Prompt from '../components/Prompt.astro';
+import MetricGrid from '../components/MetricGrid.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Timeline from '../components/Timeline.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { site } from '../data/site';
+import { HERO_METRICS } from '../data/metrics';
+import { roles } from '../data/career';
+import { sideProjects } from '../data/projects';
+import { recognition } from '../data/recognition';
+
+const featured = (await getCollection('work', (e) => e.data.featured)).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title={site.name} description={`${site.name}: ${site.tagline}`}>
-  <section class="wrap"><h1>{site.name}</h1></section>
+<Base
+  title={site.name}
+  description="Pushkar Sutar leads the AI division at EazyIoT and builds MCP servers, AI dashboards and fast Node.js backends that real customers use."
+>
+  <section class="hero wrap" aria-labelledby="hero-name">
+    <Prompt cmd="whoami" />
+    <h1 id="hero-name">{site.name}</h1>
+    <p class="role mono">{site.role}</p>
+    <p class="tagline">{site.tagline}</p>
+    <MetricGrid keys={HERO_METRICS} label="Selected results" />
+    <ul class="actions">
+      <li><a class="primary" href="/resume/pushkar-sutar-ai-engineer.pdf">Resume (PDF)</a></li>
+      <li><a href={`mailto:${site.email}`}>Email me</a></li>
+      <li><a href={site.github}>GitHub</a></li>
+      <li><a href={site.linkedin}>LinkedIn</a></li>
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="work">
+    <h2 id="work">Selected work</h2>
+    <div>{featured.map((entry) => <WorkCard entry={entry} />)}</div>
+    <p class="more"><a href="/work/">All case studies</a></p>
+  </section>
+
+  <section class="section wrap split" aria-labelledby="career">
+    <div>
+      <h2 id="career">Career</h2>
+      <p class="muted">
+        Three promotions in about three years at UtopiaTech, from junior developer to leading the AI division.
+        <a href="/about/">More about me</a>
+      </p>
+    </div>
+    <Timeline items={roles} />
+  </section>
+
+  <section class="section wrap" aria-labelledby="building">
+    <h2 id="building">Also building</h2>
+    <div>{sideProjects.slice(0, 3).map((p) => <ProjectCard project={p} />)}</div>
+    <p class="more"><a href="/projects/">All projects</a></p>
+  </section>
+
+  <section class="section wrap split" aria-labelledby="recognition">
+    <h2 id="recognition">Recognition</h2>
+    <ul class="recognition">
+      {recognition.map((r) => <li><strong>{r.title}</strong> <span class="muted">{r.detail}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="section wrap split" aria-labelledby="onshoku">
+    <h2 id="onshoku">Onshoku AI</h2>
+    <p>
+      I co-founded Onshoku AI with my brother. We build websites, web apps and AI automations for businesses.
+      Our biggest project so far is the <a href="/work/jlpt-registration/">JLPT exam registration platform</a>.
+    </p>
+  </section>
+
+  <section class="section wrap split" aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <div class="stack">
+      <p>I'm looking for AI engineer and full-stack roles. The quickest way to reach me is email.</p>
+      <p class="contact-links mono">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </p>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .hero { padding-block: var(--s-4) var(--s-7); display: grid; gap: var(--s-4); }
+  .hero h1 { margin-top: var(--s-2); }
+  .role { color: var(--muted); font-size: 0.95rem; }
+  .tagline { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); max-width: 34ch; margin-bottom: var(--s-4); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; padding: 0; list-style: none; margin-top: var(--s-3); }
+  .actions a { display: inline-block; padding-block: var(--s-2); }
+  .actions .primary {
+    background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none;
+    padding: var(--s-2) var(--s-4); border-radius: 3px;
+  }
+  .actions .primary:hover { background: var(--text); }
+  @media (min-width: 48rem) { .hero { padding-top: var(--s-6); } }
+  .more { margin-top: var(--s-5); }
+  .split { display: grid; gap: var(--s-4) var(--s-6); }
+  .split > h2 { margin-bottom: 0; }
+  @media (min-width: 48rem) { .split { grid-template-columns: 17rem minmax(0, 1fr); } }
+  .recognition { padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .recognition strong { font-weight: 600; display: block; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+  .contact-links a { display: inline-block; padding-block: var(--s-1); }
+</style>

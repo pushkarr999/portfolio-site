@@ -16,14 +16,16 @@ const m = getMetric(k);
 </div>
 
 <style>
-  .tile { background: var(--surface); padding: var(--s-4) var(--s-4) var(--s-5); min-width: 0; display: grid; gap: var(--s-2); align-content: start; }
+  .tile { background: var(--surface); padding: var(--s-3) var(--s-3) var(--s-4); min-width: 0; display: grid; gap: var(--s-2); align-content: start; }
   dt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
-  .value { font-family: var(--font-mono); font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.65rem); font-weight: 500; line-height: 1.25; }
+  .value { font-family: var(--font-mono); font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.65rem); font-weight: 500; line-height: 1.25; }
   .before { color: var(--muted); font-weight: 400; }
+  .before, .after { white-space: nowrap; }
   .arrow { color: var(--muted); }
   .after { color: var(--accent); }
   .trend { color: var(--accent); font-size: 0.6em; margin-left: 0.35em; vertical-align: 0.25em; }
   .label { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+  @media (min-width: 40rem) { .tile { padding: var(--s-4) var(--s-4) var(--s-5); } }
   .compact { padding: var(--s-3) var(--s-4); background: transparent; }
   .compact .value { font-size: 1.05rem; }
 </style>

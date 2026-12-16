@@ -12,13 +12,16 @@ const { keys, compact = false, label = 'Results' } = Astro.props;
 <style>
   .metric-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     background: var(--border);
     border: 1px solid var(--border);
     border-radius: 4px;
     overflow: hidden;
   }
-  .compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); background: var(--border); }
+  @media (min-width: 40rem) {
+    .metric-grid { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    .compact { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  }
   .compact :global(.tile) { background: var(--bg); }
 </style>
