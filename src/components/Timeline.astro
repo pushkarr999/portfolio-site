@@ -1,0 +1,30 @@
+---
+import type { Role } from '../data/career';
+interface Props { items: Role[]; detailed?: boolean }
+const { items, detailed = false } = Astro.props;
+---
+<ol class="timeline">
+  {items.map((r) => (
+    <li>
+      <p class="when mono">{r.start} – {r.end ?? <span class="now">now</span>}</p>
+      <div>
+        <h3>{r.title}</h3>
+        {r.reports && <p class="muted">{r.reports} reports</p>}
+        {detailed && <p class="summary">{r.summary}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .timeline { list-style: none; padding: 0; border-left: 1px solid var(--border); margin-left: 0.3rem; }
+  li { position: relative; padding: 0 0 var(--s-5) var(--s-5); display: grid; gap: var(--s-1); }
+  li::before {
+    content: ''; position: absolute; left: -0.3rem; top: 0.45rem; width: 0.55rem; height: 0.55rem;
+    border-radius: 50%; background: var(--bg); border: 1px solid var(--muted);
+  }
+  li:first-child::before { background: var(--accent); border-color: var(--accent); }
+  .when { color: var(--muted); font-size: 0.85rem; }
+  .now { color: var(--accent); }
+  .summary { margin-top: var(--s-2); }
+</style>

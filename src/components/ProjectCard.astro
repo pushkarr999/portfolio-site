@@ -1,0 +1,24 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project; headingLevel?: 'h2' | 'h3' }
+const { project: p, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<article class="project">
+  <H>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</H>
+  <p>{p.blurb}</p>
+  <ul class="chips" aria-label="Stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+  {(p.caseStudy || p.note) && (
+    <p class="foot mono">
+      {p.caseStudy && <a href={`/work/${p.caseStudy}/`}>Read the case study</a>}
+      {p.caseStudy && p.note && ' '}
+      {p.note && <span class="muted">{p.note}</span>}
+    </p>
+  )}
+</article>
+
+<style>
+  .project { display: grid; gap: var(--s-3); padding-block: var(--s-5); border-top: 1px solid var(--border); }
+  h2 a, h3 a { color: var(--text); }
+  .foot { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+</style>

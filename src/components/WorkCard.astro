@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import MetricGrid from './MetricGrid.astro';
+interface Props { entry: CollectionEntry<'work'>; headingLevel?: 'h2' | 'h3' }
+const { entry, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<article class="work-card">
+  <p class="meta mono">{entry.data.period}</p>
+  <div class="body">
+    <H class="title"><a href={`/work/${entry.id}/`}>{entry.data.title}</a></H>
+    <p class="summary">{entry.data.summary}</p>
+    <MetricGrid keys={entry.data.metrics.slice(0, 2)} compact label={`${entry.data.title} results`} />
+  </div>
+</article>
+
+<style>
+  .work-card {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2) var(--s-6);
+    padding-block: var(--s-5); border-top: 1px solid var(--border);
+  }
+  @media (min-width: 48rem) { .work-card { grid-template-columns: 11rem minmax(0, 1fr); } }
+  .meta { color: var(--muted); font-size: 0.85rem; padding-top: 0.3rem; }
+  .body { display: grid; gap: var(--s-3); }
+  .title a { color: var(--text); text-decoration: none; }
+  .title a:hover { color: var(--link); text-decoration: underline; }
+  .summary { color: var(--muted); }
+</style>

@@ -1,0 +1,24 @@
+---
+import MetricTile from './MetricTile.astro';
+interface Props { keys: string[]; compact?: boolean; label?: string }
+const { keys, compact = false, label = 'Results' } = Astro.props;
+---
+{keys.length > 0 && (
+  <dl class:list={['metric-grid', { compact }]} aria-label={label}>
+    {keys.map((k) => <MetricTile k={k} compact={compact} />)}
+  </dl>
+)}
+
+<style>
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); background: var(--border); }
+  .compact :global(.tile) { background: var(--bg); }
+</style>

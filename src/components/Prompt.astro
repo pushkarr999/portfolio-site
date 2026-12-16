@@ -1,0 +1,10 @@
+---
+interface Props { cmd: string }
+const { cmd } = Astro.props;
+---
+<p class="prompt"><span class="ps1" aria-hidden="true">~/pushkar $ </span><span>{cmd}</span></p>
+
+<style>
+  .prompt { font-family: var(--font-mono); font-size: 0.95rem; color: var(--text); }
+  .ps1 { color: var(--accent); }
+</style>
