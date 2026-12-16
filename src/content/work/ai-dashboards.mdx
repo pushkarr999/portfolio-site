@@ -1,0 +1,36 @@
+---
+title: AI dashboards
+summary: Users describe a dashboard in plain English and EazyIoT builds it. The pilot led the company to start an AI division.
+order: 4
+featured: true
+period: Apr 2026 – now
+role: Built the prototype and the pilot. Now AI Division Lead.
+stack: [Angular, TypeScript, Gemini API, Claude skills, Node.js]
+metrics: [ai.chart_types]
+---
+
+## Problem
+
+EazyIoT is a no-code platform, but building a good dashboard still meant choosing and configuring every widget by hand. Most users know what they want to see. They don't want to learn a designer to get it.
+
+## What I built
+
+**AI dashboards.** A user describes the dashboard they want in plain English and gets real widgets, with filters, click actions, custom HTML and a 7-day device and supply timeline card.
+
+I started with a prototype on my own. It sent the request and a system prompt to Gemini, and a parser turned the model's answer into EazyIoT widgets: cards, gauges, line and area charts, heatmaps, tables, status widgets and digital twins. I also tried running a self-hosted model with it. The prototype became the pilot, and the pilot is why the company formed the AI division.
+
+**A Claude skill for the service team.** It holds recipes for <Metric k="ai.chart_types" /> chart types, including Sankey, waterfall, heatmap and Pareto, so the service team can safely edit AI-generated dashboards for customers.
+
+**AI-drafted release notes.** A git hook drafts release notes from the deploy commits and assigns the version. I backfilled the history to 27 releases, v2.0 to v2.27.
+
+## How it works
+
+The model returns a description of the dashboard, and a parser maps it onto widgets the platform already knows how to render. The rest of the product, like filters and click actions, works on those widgets as usual.
+
+## Results
+
+The pilot convinced the company to create an AI division in Aug 2026, with me leading it.
+
+## My role
+
+I built the prototype alone, then the pilot inside the product, and wrote the Claude skill and the release-notes hook.

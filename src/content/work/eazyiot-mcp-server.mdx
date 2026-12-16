@@ -1,10 +1,38 @@
 ---
 title: EazyIoT MCP server
-summary: A production MCP server that lets EazyIoT customers ask Claude or ChatGPT about their devices, alarms and reports.
+summary: A production MCP server that lets EazyIoT customers ask Claude or ChatGPT about their own devices, alarms and reports.
 order: 1
 featured: true
 period: Aug 2026 – now
-role: AI Division Lead · built and run it
-stack: [TypeScript, Node.js, MCP TypeScript SDK, OAuth 2.0, Zod, ExcelJS, Docker, Caddy]
+role: AI Division Lead. I built it, deployed it and run it.
+stack: [TypeScript, Node.js 20, MCP TypeScript SDK, OAuth 2.0, Zod, ExcelJS, Docker, Caddy]
 metrics: [mcp.customers, mcp.tools]
 ---
+
+## Problem
+
+EazyIoT is a multi-tenant IoT platform. Customers keep their devices, alarms and reports in it, and getting an answer meant opening the app and looking. AI assistants like Claude and ChatGPT can answer questions in plain language, but only if they can reach that data safely.
+
+## What I built
+
+A read-only [Model Context Protocol](https://modelcontextprotocol.io) server, hosted at mcp.eazyiot.com. It gives an AI assistant <Metric k="mcp.tools" /> tools over a customer's devices, alarms and reports. Customers sign in with OAuth, so the assistant works with their own account's data.
+
+Around it I added what customers need to actually adopt it: a usage dashboard, a help page and a setup video.
+
+## How it works
+
+- **TypeScript on Node.js 20**, built on the official MCP TypeScript SDK.
+- **Two transports.** stdio for Claude Code and Claude Desktop, and Streamable HTTP for the hosted server.
+- **OAuth 2.0, implemented by hand** on Node's built-in `http` and `crypto` modules, with no web framework.
+- **Read-only by design.** Tools can look things up, but nothing can change a customer's devices or settings.
+- **Zod** validates every tool input before it reaches the platform.
+- **ExcelJS** turns report results into Excel files.
+- Deployed in **Docker** (`node:20-alpine`) behind **Caddy**, with automatic HTTPS from Let's Encrypt.
+
+## Results
+
+<Metric k="mcp.customers" /> customer companies use it from Claude and ChatGPT, and the number grows every day.
+
+## My role
+
+I designed, built and deployed the server, and I run it in production as the lead of the AI division.

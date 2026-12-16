@@ -1,0 +1,49 @@
+---
+title: Switchboard
+summary: A self-hosted control plane for Claude Code agents. One iPhone app runs agent chats, terminals and approvals across all my machines.
+order: 2
+featured: true
+period: Dec 2026
+role: Personal project. Designed spec-first and built with Claude Code.
+stack: [TypeScript, Node.js 24, Fastify, WebSockets, SQLite, React, xterm.js, MCP, WebAuthn, Tailscale, Vitest]
+metrics: [sb.tests]
+note: Private repo. Code walkthrough on request.
+---
+
+## Problem
+
+I run Claude Code on several machines: a Linux laptop, two cloud servers and a Mac. Agents stop and wait whenever they need permission for something, and I'm often away from the keyboard. I wanted to run and supervise all of them from my phone, without opening any of those machines to the internet.
+
+## What I built
+
+An iPhone Home Screen app that controls Claude Code on every machine I own.
+
+- **Agent chats per project** that resume earlier sessions, plus a root chat on each machine that can **delegate tasks to the project chats**.
+- **Approvals on the phone.** When Claude asks for permission or asks a question, it shows up on my phone with a push notification, and I approve or deny it there.
+- **Terminals** backed by tmux, so they survive a dropped connection, plus system stats.
+- **Collaborators.** I can share individual projects with another person, for example my brother. Each collaborator gets a locked-down Linux account with their own clone and their own Claude and GitHub credentials.
+- A **Changes** tab (diff, a Claude-written commit message, commit and push), a **Preview** tab for dev servers, and a **Usage** tab with token use by hour and project.
+
+## How it works
+
+A monorepo with four packages: protocol, hub, agent and web.
+
+- **Hub:** Node.js 24 and TypeScript, Fastify with WebSockets, SQLite, run by systemd. It relays everything between the phone and the agents: streamed output, approvals and terminal bytes.
+- **Agent:** runs on each machine with **zero runtime dependencies**. It starts `claude -p --output-format stream-json` and routes Claude's permission prompts through a **local MCP permission tool** to the phone. An approval nobody answers is denied automatically after 10 minutes.
+- **Web:** React, xterm.js, a Workbox PWA and Web Push.
+
+Security was the first design constraint, because this app can run commands on all my machines:
+
+- **Passkeys only** (WebAuthn, Face ID). New devices enrol with a one-time link from the server.
+- A **fresh passkey check** for sensitive actions, HttpOnly and SameSite=Strict sessions, rate limiting, CSP, origin checks and an audit log.
+- Per-machine agent secrets are stored hashed and also checked against the machine's Tailscale address.
+- The app is public through Tailscale Funnel, but agents only talk to the hub on the private network. Public SSH is closed, and tag-based access rules decide which machine can reach what.
+- **Collaborators can't escape their sandbox.** A single root-owned helper is the only way into their accounts. Their tokens are stored on the machines in files only they can read, never on the hub. Firewall rules block them from the private network and the cloud metadata service. Removing someone deletes their account, clones and transcripts on every machine.
+
+## Results
+
+About 10K lines of TypeScript and about 4.4K lines of tests: <Metric k="sb.tests" /> test cases, 32 of them for collaborators alone. This site was built through it, from my phone.
+
+## My role
+
+Everything: the design, the specs and the code. I wrote a spec and a plan for each feature first, then built it with Claude Code.

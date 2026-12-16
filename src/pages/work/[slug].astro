@@ -1,0 +1,63 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MetricGrid from '../../components/MetricGrid.astro';
+import Metric from '../../components/Metric.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: entries[(i + 1) % entries.length] },
+  }));
+}
+
+interface Props { entry: CollectionEntry<'work'>; next: CollectionEntry<'work'> }
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary} ogImage={`/og/${entry.id}.png`}>
+  <div class="wrap case">
+    <header class="case-head">
+      <p class="kicker mono"><a href="/work/">Work</a> / {d.period}</p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <p class="role muted">{d.role}</p>
+      <MetricGrid keys={d.metrics} />
+    </header>
+
+    <article class="prose">
+      <Content components={{ Metric }} />
+      <h2>Stack</h2>
+      <ul class="chips" aria-label="Stack">{d.stack.map((s) => <li>{s}</li>)}</ul>
+      {d.note && <p class="note mono">{d.note}</p>}
+      {d.links.length > 0 && (
+        <ul class="links">{d.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      )}
+    </article>
+
+    <nav class="next" aria-label="Next case study">
+      <p class="muted mono">Next case study</p>
+      <a href={`/work/${next.id}/`}>{next.data.title}</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .case { padding-block: var(--s-4) var(--s-7); }
+  .case-head { display: grid; gap: var(--s-4); padding-bottom: var(--s-6); }
+  .kicker { color: var(--muted); font-size: 0.85rem; }
+  .kicker a { color: var(--muted); }
+  .lead { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); max-width: 40ch; }
+  .role { font-size: 0.95rem; margin-bottom: var(--s-3); }
+  .prose { max-width: var(--measure); }
+  .prose :global(h2) { margin-top: var(--s-6); margin-bottom: var(--s-3); }
+  .prose :global(p + p), .prose :global(ul), .prose :global(p + ul), .prose :global(ul + p) { margin-top: var(--s-3); }
+  .prose :global(ul:not(.chips)) { padding-left: 1.2rem; display: grid; gap: var(--s-2); }
+  .prose :global(li::marker) { color: var(--muted); }
+  .prose :global(code) { color: var(--text); background: var(--surface); padding: 0.05em 0.3em; border-radius: 3px; }
+  .note { margin-top: var(--s-5); color: var(--accent); font-size: 0.9rem; }
+  .next { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--border); display: grid; gap: var(--s-1); }
+  .next a { font-size: 1.25rem; font-weight: 600; }
+</style>

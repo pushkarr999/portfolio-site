@@ -1,0 +1,45 @@
+---
+title: Backend performance at EazyIoT
+summary: Profiling and fixing two core Node.js services, the rule engine and the device communication layer, with every change measured.
+order: 3
+featured: true
+period: '2026'
+role: AI Division Lead. Backend performance is part of my role.
+stack: [Node.js, MongoDB, RabbitMQ, Grafana]
+metrics: [rules.backlog, rules.errors, rules.heaviest, dcl.ram, dcl.cpu, dcl.reads, dcl.rechecks]
+---
+
+## Problem
+
+Two services were in trouble.
+
+- The **rule engine** had a growing backlog of queued messages, kept throwing expression errors, and caused 41% of all slow-query time on the shared MongoDB.
+- The **device communication layer** had to get ready for 4,000 new devices. It already used too much memory and CPU.
+
+## What I built
+
+**Rule engine: 10 fixes.** The biggest ones: check whether a rule applies before loading any data for it, keep hot data in in-memory caches, and add a new index.
+
+**Device communication layer:**
+
+- Took a heap snapshot to find where the memory went, and fixed it.
+- Found and fixed a request for device settings that was re-sent forever. I checked the fix against 3,318 real commands before shipping it.
+- Added an index that turned 110 ms lookups into about 0 ms.
+
+**Measuring, not guessing.** I built rerunnable performance-measurement scripts and monitoring tunnels, and set up Grafana for Prod, so every change has a before and after.
+
+## How it works
+
+The platform runs on Node.js services that talk through RabbitMQ and share a MongoDB database. Most of the wins came from the same few moves: profile in Prod, find the query or loop that dominates, then cache it, index it, or stop doing it.
+
+I applied the same method to the main backend service. Profiling showed that 75% of its MongoDB time goes to loading field definitions. A cache fix for that is in staging now.
+
+## Results
+
+The rule engine cleared its backlog in minutes. Expression errors dropped to zero, average script time fell by <Metric k="rules.script_time" />, and the heaviest rules got <Metric k="rules.heaviest" /> faster.
+
+The device communication layer now uses far less memory and CPU, reads MongoDB much less, and rechecks only a handful of commands every 5 seconds instead of hundreds.
+
+## My role
+
+I did the profiling, the fixes and the measurement myself, as part of leading the AI division.

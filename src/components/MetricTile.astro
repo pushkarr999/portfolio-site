@@ -3,24 +3,25 @@ import { getMetric } from '../data/metrics';
 interface Props { k: string; compact?: boolean }
 const { k, compact = false } = Astro.props;
 const m = getMetric(k);
+// Keep short values like "2.3 GB" on one line; let longer phrases wrap.
+const tight = (v: string) => (v.length <= 9 ? v.replaceAll(' ', '\u00a0') : v);
 ---
 <div class:list={['tile', { compact }]}>
   <dt>{m.key}</dt>
   <dd class="value">
-    {m.before && <span class="before">{m.before}</span>}
+    {m.before && <span class="before">{tight(m.before)}</span>}
     {m.before && <span class="arrow" aria-label="to"> → </span>}
-    <span class="after">{m.after}</span>
+    <span class="after">{tight(m.after)}</span>
     {m.trend && <span class="trend" aria-hidden="true">{m.trend === 'up' ? '▲' : '▼'}</span>}
   </dd>
   {!compact && <dd class="label">{m.label}{m.context && <span class="context"> · {m.context}</span>}</dd>}
 </div>
 
 <style>
-  .tile { background: var(--surface); padding: var(--s-3) var(--s-3) var(--s-4); min-width: 0; display: grid; gap: var(--s-2); align-content: start; }
+  .tile { background: var(--surface); outline: 1px solid var(--border); padding: var(--s-3) var(--s-3) var(--s-4); min-width: 0; display: grid; gap: var(--s-2); align-content: start; }
   dt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
   .value { font-family: var(--font-mono); font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.65rem); font-weight: 500; line-height: 1.25; }
   .before { color: var(--muted); font-weight: 400; }
-  .before, .after { white-space: nowrap; }
   .arrow { color: var(--muted); }
   .after { color: var(--accent); }
   .trend { color: var(--accent); font-size: 0.6em; margin-left: 0.35em; vertical-align: 0.25em; }

@@ -1,0 +1,37 @@
+---
+title: JLPT registration platform
+summary: Online registration, payments and hall tickets for the JLPT exam in Pune and Mumbai, co-built with my brother through Onshoku AI.
+order: 6
+featured: true
+period: 2025 – now
+role: Freelance through Onshoku AI. Co-built in a 2-person team.
+stack: [Angular, Node.js, Express, TypeScript, DynamoDB, AWS, Razorpay, DigiLocker, FastAPI, Terraform]
+metrics: [jlpt.terms, jlpt.first_term]
+---
+
+## Problem
+
+JALTAP runs the JLPT, the Japanese-Language Proficiency Test, in Pune. They needed online registration that takes payments, verifies identity and issues hall tickets.
+
+## What we built
+
+The platform was **co-built** by my brother and me. He wrote about two thirds of the commits; these are the parts I owned:
+
+- **Payments:** Razorpay webhooks and the payment flow, transactions, and separate Razorpay setups for Pune and Mumbai.
+- **Identity:** DigiLocker verification.
+- **Backend:** GST API, JWT-validated APIs, password reset, idempotent email sending on failure, Brevo integration, handling of 429 rate limits, and a seat-allocation fix.
+- **Frontend:** seat availability, the auth interceptor, level-upgrade logic, maintenance banners and mobile fixes.
+
+## How it works
+
+Angular student and admin apps, a Node.js and Express backend in TypeScript on DynamoDB, and a FastAPI service that generates hall tickets and application forms as PDFs in bulk. It ran on AWS EC2, S3 and CloudFront, and moved to AWS Amplify in Jul 2026.
+
+## Results
+
+<Metric k="jlpt.terms" /> exam terms so far. The first term, in Pune only, had <Metric k="jlpt.first_term" /> registrations from more than 8,000 users. Registrations doubled once Mumbai was added.
+
+**Exam day.** On one exam morning, students couldn't download their hall tickets. I traced it to a wrong exam date in the database and had it fixed by 10:05 IST. 193 students had hit the site during the outage. I tracked the 7 who still hadn't downloaded a ticket until check-in closed. The fix covered all 6,516 registrations.
+
+## My role
+
+Co-builder and co-founder of Onshoku AI. Payments, identity checks and much of the backend were mine, and I handle live issues like the exam-day outage.
