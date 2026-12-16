@@ -1,0 +1,22 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer wrap">
+  <ul>
+    <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li><a href={site.linkedin}>LinkedIn</a></li>
+    <li><a href={site.github}>GitHub</a></li>
+  </ul>
+  <p class="muted mono">© {year} {site.name}. Built with Astro.</p>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border); padding-block: var(--s-6) var(--s-7);
+    display: grid; gap: var(--s-4); font-size: 0.95rem;
+  }
+  ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); padding: 0; list-style: none; }
+  a { display: inline-block; padding-block: var(--s-1); }
+  p { font-size: 0.8rem; }
+</style>

@@ -1,0 +1,68 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --surface: #121a2e;
+  --border: #1f2a44;
+  --text: #e6eaf2;
+  --muted: #9aa4b8;
+  --accent: #4ade80;
+  --link: #7dd3fc;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem;
+  --s-5: 1.5rem; --s-6: 2.5rem; --s-7: 4rem; --s-8: 6rem;
+  --measure: 70ch;
+  --page: 68rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+img, svg, picture { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 { font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 1.6rem + 3.2vw, 4rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.85rem); }
+h3 { font-size: 1.15rem; }
+p, li { max-width: var(--measure); text-wrap: pretty; }
+
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+.muted { color: var(--muted); }
+
+.wrap { width: min(100% - 2 * var(--s-5), var(--page)); margin-inline: auto; }
+.stack > * + * { margin-top: var(--s-4); }
+.section { padding-block: var(--s-7); border-top: 1px solid var(--border); }
+.section > h2 { margin-bottom: var(--s-5); }
+
+.skip {
+  position: absolute; left: var(--s-4); top: -10rem;
+  background: var(--accent); color: var(--bg); padding: var(--s-2) var(--s-4); font-weight: 600;
+}
+.skip:focus { top: var(--s-4); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0; list-style: none; }
+.chips li {
+  font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 3px; padding: 0.1rem 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

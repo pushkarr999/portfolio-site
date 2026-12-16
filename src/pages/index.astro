@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title={site.name} description={`${site.name}: ${site.tagline}`}>
+  <section class="wrap"><h1>{site.name}</h1></section>
+</Base>
