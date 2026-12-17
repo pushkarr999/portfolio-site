@@ -76,12 +76,30 @@ describe('numbers come from the career notes', () => {
     const known = new Set(
       [...files(join(career, 'notes')), ...files(join(career, 'resume'))].filter((f) => f.endsWith('.md')).flatMap((f) => numbers(read(f))),
     );
-    const sources = [...files(join(root, 'src', 'content')), ...files(join(root, 'src', 'data'))];
+    // resume-files.json holds generated file sizes, not career facts.
+    const sources = [...files(join(root, 'src', 'content')), ...files(join(root, 'src', 'data'))].filter((f) => !f.endsWith('resume-files.json'));
     const missing = sources.flatMap((f) =>
       numbers(read(f))
         .filter((n) => !known.has(n))
         .map((n) => `${f}: ${n}`),
     );
     expect([...new Set(missing)]).toEqual([]);
+  });
+});
+
+describe('pages render anywhere', () => {
+  // Cloudflare's Astro adapter prerenders inside workerd, where the repo's files aren't on disk.
+  it('nothing under src/ reads the filesystem', () => {
+    const offenders = files(join(root, 'src')).filter((f) => /node:fs|process\.cwd\(/.test(read(f)));
+    expect(offenders).toEqual([]);
+  });
+
+  it('the recorded resume sizes match the PDFs', async () => {
+    const recorded = (await import('../../src/data/resume-files.json')).default as Record<string, number>;
+    const dir = join(root, 'public', 'resume');
+    const actual = Object.fromEntries(
+      readdirSync(dir).filter((f) => f.endsWith('.pdf')).map((f) => [f, Math.round(statSync(join(dir, f)).size / 1024)]),
+    );
+    expect(recorded).toEqual(actual);
   });
 });

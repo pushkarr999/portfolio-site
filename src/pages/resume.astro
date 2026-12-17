@@ -1,9 +1,8 @@
 ---
-import { statSync } from 'node:fs';
-import { join } from 'node:path';
 import Base from '../layouts/Base.astro';
+import sizes from '../data/resume-files.json';
 
-const sizeOf = (file: string) => `${Math.round(statSync(join(process.cwd(), 'public', 'resume', file)).size / 1024)} KB`;
+const sizeOf = (file: string) => `${sizes[file as keyof typeof sizes]} KB`;
 
 const versions = [
   {

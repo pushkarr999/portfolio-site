@@ -12,6 +12,9 @@ import { site } from '../src/data/site';
 
 const careerDir = process.env.CAREER_DIR ?? join(homedir(), 'projects', 'career');
 const outDir = join(import.meta.dirname, '..', 'public', 'resume');
+// Sizes for the resume page, which can't read files while rendering on Cloudflare.
+const sizesFile = join(import.meta.dirname, '..', 'src', 'data', 'resume-files.json');
+const sizes: Record<string, number> = {};
 
 const jobs = [
   { src: 'resume-ai-engineer-1page.md', out: 'pushkar-sutar-ai-engineer.pdf', maxPages: 1 },
@@ -34,6 +37,7 @@ try {
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'networkidle' });
     const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
     writeFileSync(join(outDir, job.out), pdf);
+    sizes[job.out] = Math.round(pdf.length / 1024);
     const pages = pageCount(pdf);
     const ok = pages <= job.maxPages;
     if (!ok) failed = true;
@@ -43,4 +47,5 @@ try {
   await browser.close();
   rmSync(tmp, { recursive: true, force: true });
 }
+writeFileSync(sizesFile, JSON.stringify(sizes, null, 2) + '\n');
 if (failed) process.exit(1);
