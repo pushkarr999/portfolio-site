@@ -7,9 +7,9 @@ for (const route of ROUTES) {
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description?.length, 'description length').toBeGreaterThanOrEqual(50);
     expect(description!.length, 'description length').toBeLessThanOrEqual(160);
-    expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toMatch(/^https:\/\//);
+    expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toMatch(/^https:\/\/pushkarsutar\.in\//);
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(og, 'og:image is absolute').toMatch(/^https:\/\//);
+    expect(og, 'og:image is absolute').toMatch(/^https:\/\/pushkarsutar\.in\//);
     const res = await request.get(new URL(og!).pathname);
     expect(res.status(), `og:image file ${og}`).toBe(200);
     expect(res.headers()['content-type']).toContain('image/png');

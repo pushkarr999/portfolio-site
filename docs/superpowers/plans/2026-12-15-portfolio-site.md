@@ -22,7 +22,7 @@
 - Visual: dark near-black-blue background, light text, one green accent for healthy metrics, IBM Plex Mono for labels/metric keys/small UI, IBM Plex Sans for headings and body; generous spacing; body line length ≤ 70ch. WCAG AA contrast. Respect `prefers-reduced-motion`. No client JS in v1 (the optional count-up animation is left out).
 - Quality: Lighthouse mobile ≥ 95 in all four categories; works without JavaScript; per-page title, description, canonical, Open Graph; sitemap, robots.txt, favicon.
 - Repo is public: commits as `Pushkar Sutar <pushkarsutar1@gmail.com>`, **no `Co-Authored-By` lines, ever**.
-- Site URL: `process.env.SITE_URL ?? 'https://pushkarsutar.pages.dev'` (custom domain comes later).
+- Site URL: `process.env.SITE_URL ?? 'https://pushkarsutar.in'` (originally `pushkarsutar.pages.dev`; the owner's domain arrived 2026-12-28).
 
 ## Review Focus
 

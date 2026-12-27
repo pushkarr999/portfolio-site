@@ -37,4 +37,4 @@ Resume PDFs in `public/resume/` are generated from my resume Markdown (kept in a
 
 Cloudflare Workers, connected to this repository (Workers Builds). Build command `npm run build`, deploy command `npx wrangler deploy`, environment variable `NODE_VERSION=24`. `wrangler.jsonc` serves `dist/` as static assets with the site's 404 page; its `name` must match the Worker's name in the dashboard.
 
-The site's address defaults to `https://pushkarsutar.pages.dev`; set `SITE_URL` to the real address (for example the custom domain), or link previews and canonical URLs point to the wrong place.
+The site lives at https://pushkarsutar.in (the `site` default in `astro.config.mjs`; override with `SITE_URL`). The domain is registered at Hostinger, with DNS on Cloudflare so the Worker can serve it.
