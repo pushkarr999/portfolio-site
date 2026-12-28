@@ -31,6 +31,11 @@ const list: Metric[] = [
   { key: 'jlpt.terms', label: 'exam terms run, in Pune and Mumbai', after: '4' },
   { key: 'jlpt.first_term', label: 'registrations in the first term, from 8,000+ users', after: '5,500' },
   { key: 'sb.tests', label: 'automated test cases', after: '~275' },
+  { key: 'hanaso.units', label: 'course units from N5 to N1, with 805 speaking tasks', after: '88' },
+  { key: 'hanaso.pairs', label: 'minimal-pair sound errors caught (long vowels, っ, ん, glides)', after: '95.8%', context: 'synthetic speech test' },
+  { key: 'hanaso.grammar', label: 'spoken grammar errors identified exactly', after: '91.9%', context: 'synthetic speech test' },
+  { key: 'fretwise.levels', label: 'levels, from fretboard basics to improvising', after: '7' },
+  { key: 'fretwise.pitch', label: 'of 364 test plucks detected as the right note first', after: '100%', context: 'synthetic benchmark' },
   { key: 'ai.chart_types', label: 'chart recipes in the service-team Claude skill', after: '7' },
   { key: 'career.promotions', label: 'promotions in about three years', after: '3', trend: 'up' },
 ];

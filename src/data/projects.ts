@@ -32,6 +32,24 @@ export const sideProjects: Project[] = [
     note: 'Private repo. Code walkthrough on request.',
   },
   {
+    name: 'Hanaso',
+    blurb:
+      'A Japanese speaking coach. It listens and says exactly what to fix: sounds, pitch accent, fluency and grammar, from N5 to N1, plus free conversation with an AI partner.',
+    stack: ['Python', 'FastAPI', 'HuBERT', 'TypeScript', 'Cloudflare Workers'],
+    href: 'https://hanaso.pushkarsutar.in',
+    caseStudy: 'hanaso',
+    status: 'live',
+  },
+  {
+    name: 'Fretwise',
+    blurb:
+      'A daily guitar trainer: a practice plan, lessons from the fretboard to improvising, mic note checking, backing tracks and streaks. Web and Android.',
+    stack: ['TypeScript', 'React', 'Web Audio', 'Fastify', 'SQLite', 'Capacitor'],
+    href: 'https://fretwise.pushkarsutar.in',
+    caseStudy: 'fretwise',
+    status: 'live',
+  },
+  {
     name: 'Broke Prod',
     blurb:
       'Learn from real outages and breaches: 53 incidents from cited postmortems, a step-by-step replay player, a "predict what breaks next" mode and quizzes.',

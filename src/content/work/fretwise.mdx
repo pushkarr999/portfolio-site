@@ -1,0 +1,44 @@
+---
+title: Fretwise
+summary: A daily guitar training app. It plans each practice session, listens through the mic to check the notes you play, and keeps the streak going.
+order: 9
+featured: false
+period: Dec 2026
+role: Personal project. Briefed and planned first, then built with Claude Code.
+stack: [TypeScript, React, Vite, Web Audio, AudioWorklet, Fastify, SQLite, Capacitor, Vitest, Playwright]
+metrics: [fretwise.levels, fretwise.pitch]
+links:
+  - label: Try it
+    href: https://fretwise.pushkarsutar.in
+note: Private repo. Code walkthrough on request.
+---
+
+## Problem
+
+I play guitar, and I wanted to practise on purpose instead of noodling: memorise the fretboard, play scales in any position, then intervals, riffs and improvising. I also wanted an app that would notice when I skipped a day.
+
+## What I built
+
+An installable app (a PWA, plus an Android build) built around a daily routine.
+
+- **Today:** a plan built from your daily goal (warm-up, next lesson, review of weak spots, free play), with a big practice timer that survives reloads.
+- **Learn:** <Metric k="fretwise.levels" /> levels: the fretboard, intervals, scales (pentatonic boxes, CAGED, three notes per string, modes), chords and arpeggios, technique, riffs and licks, and improvising. You answer by tapping the fretboard or by playing, and the mic checks your notes.
+- **Tools:** a fretboard explorer (left-handed, alternate and 7-string tunings), backing tracks in any key and tempo, a lick library with loop and slow-down, a metronome with a tempo trainer, and a tuner.
+- **Progress:** a streak calendar, minutes per week, a skill map, BPM charts and session notes. Spaced repetition brings back the notes and shapes you miss.
+- **Habit:** reminders by push notification, streak freezes, gift boxes and badges, plus friends and gifts once you sign in.
+
+## How it works
+
+- **Pitch detection without AI:** an MPM pitch detector runs in an AudioWorklet, with a note tracker that waits for the pick attack to settle and reports each pluck once.
+- **All audio is synthesised** in the browser: a plucked-string model for the guitar, and generated drums, bass and chords for the backing tracks.
+- **Music theory as tested code:** notes, intervals, scales, chords, tunings and shapes, spelled correctly in every key.
+- **Data stays on the device** and syncs to a small Fastify and SQLite server, merging record by record so that offline use on several devices converges. Accounts use Google sign-in, with ID tokens verified on the server.
+- **The Android app** wraps the same code with Capacitor, and GitHub Actions builds it.
+
+## Results
+
+On a benchmark of synthesised plucks across the whole neck, including bright and dull tones, out-of-tune strings, room noise and the previous note still ringing, the detector got <Metric k="fretwise.pitch" /> right. Playwright tests on an iPhone-sized screen check that every lesson and tool renders, including offline.
+
+## My role
+
+Everything: the brief, the curriculum and the code. I planned the milestones first, then built it with Claude Code.

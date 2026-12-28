@@ -1,0 +1,47 @@
+---
+title: Hanaso
+summary: A Japanese speaking coach. Say it out loud, and it tells you exactly what to fix in pronunciation, pitch accent, fluency and grammar.
+order: 8
+featured: false
+period: Dec 2026
+role: Personal project. Planned first, then built with Claude Code.
+stack: [Python, FastAPI, HuBERT, VOICEVOX, NumPy, TypeScript, Vite, Cloudflare Workers, D1, Workers AI]
+metrics: [hanaso.units, hanaso.pairs, hanaso.grammar]
+links:
+  - label: Try it
+    href: https://hanaso.pushkarsutar.in
+note: Private repo. Code walkthrough on request.
+---
+
+## Problem
+
+The JLPT tests reading, vocabulary, grammar and listening, but not speaking. I wanted an app that listens to a learner speak Japanese and tells them precisely what was wrong: a long vowel cut short, a missing small っ, the wrong pitch accent, a slow start, the wrong verb form or a reply that is too casual.
+
+## What I built
+
+A web app with a full speaking course and four ways to practise.
+
+- **A course** of <Metric k="hanaso.units" /> units from N5 to N1. N5 and N4 follow the grammar order of Minna no Nihongo, with Genki cross-references. The later units cover narrating, complaints, opinions, business keigo, meetings, negotiation and debate. All the content is original.
+- **Practice:** read aloud, listen and repeat, pitch drills, pattern drills, questions with profile cards, and voiced role-plays (office, taxi, convenience store).
+- **Sentence Lab:** type any Japanese sentence, and get its reading, pitch accent, a model voice and a full judgement of how you said it.
+- **Free conversation** with an AI partner that replies at your level and politeness, plus a separate coach that checks each line.
+- **Feedback** in detail: a score for each dimension, colour-coded mora tiles with timing bars, your pitch drawn against a native speaker's, and the top corrections, each with a rule and a tip.
+
+## How it works
+
+The speech engine is Python and FastAPI. It runs on the CPU and uses only free, open-source models.
+
+- **Sounds:** a HuBERT phoneme model produces frame-by-frame phoneme probabilities. I decode them against the accepted answers *and* against auto-generated learner errors (long vowel versus short, っ, ん, voicing and more). An error is flagged only when it fits the audio clearly better than the right answer.
+- **Pitch accent:** a YIN pitch tracker measures each mora. The engine compares that contour with what a VOICEVOX voice produces for every possible accent position, and flags an accent only when another one fits clearly better.
+- **Fluency:** pace compared with a native reading, pauses, start delay and Japanese fillers.
+- **Grammar:** answers are matched against expected answers and anticipated errors, each with its own explanation.
+- **Free conversation** runs on Cloudflare Workers AI's free tier: Whisper transcribes, an open-weights model plays the partner, and a separate coach call checks grammar. Whisper silently corrects learners' grammar, so the phoneme engine supplies what was literally said. Audio and transcripts are never stored.
+- **Accounts and progress** live in a Cloudflare Worker with D1, which proxies the other API calls to the speech engine. Passwords are hashed with PBKDF2, session tokens are stored only as hashes, and logins are rate limited.
+
+## Results
+
+I measured the judge on synthetic speech: VOICEVOX voices reading correctly, and the same voices making one specific error. It caught <Metric k="hanaso.pairs" /> of minimal-pair sound errors and identified <Metric k="hanaso.grammar" /> of grammar errors exactly. Pitch accent is the hardest part and still the weakest. Synthetic speech only validates the pipeline, so the next step is calibrating against recordings of real learners.
+
+## My role
+
+Everything: the plan, the curriculum, the judging design and the code. I planned it first, then built it with Claude Code.
