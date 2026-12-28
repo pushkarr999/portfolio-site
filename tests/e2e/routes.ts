@@ -8,6 +8,8 @@ export const WORK_IDS = [
   'ibex-atm-monitoring',
   'hanaso',
   'fretwise',
+  'sitebridge',
+  'gitsong',
 ];
 
 export const ROUTES: string[] = ['/', '/work/', '/about/', '/projects/', '/resume/', ...WORK_IDS.map((id) => `/work/${id}/`)];

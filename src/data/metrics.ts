@@ -36,6 +36,9 @@ const list: Metric[] = [
   { key: 'hanaso.grammar', label: 'spoken grammar errors identified exactly', after: '91.9%', context: 'synthetic speech test' },
   { key: 'fretwise.levels', label: 'levels, from fretboard basics to improvising', after: '7' },
   { key: 'fretwise.pitch', label: 'of 364 test plucks detected as the right note first', after: '100%', context: 'synthetic benchmark' },
+  { key: 'gitsong.styles', label: 'music styles, and the same repo always plays the same song', after: '5' },
+  { key: 'sitebridge.llm', label: 'LLM calls when a learned skill runs', after: '0', context: '3.4–5.2 s per run in the demo' },
+  { key: 'sitebridge.healed', label: 'redesigned demo sites repaired by the self-healer, then replayed with no LLM', after: '3 of 3' },
   { key: 'ai.chart_types', label: 'chart recipes in the service-team Claude skill', after: '7' },
   { key: 'career.promotions', label: 'promotions in about three years', after: '3', trend: 'up' },
 ];

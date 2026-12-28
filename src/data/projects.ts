@@ -50,6 +50,24 @@ export const sideProjects: Project[] = [
     status: 'live',
   },
   {
+    name: 'SiteBridge',
+    blurb:
+      'Turns any website into an API for AI agents. Claude learns a task in a real browser once, then it replays as REST or an MCP tool with no LLM, and heals itself when the site changes.',
+    stack: ['TypeScript', 'Playwright', 'Claude Agent SDK', 'MCP', 'Fastify', 'SQLite', 'React'],
+    caseStudy: 'sitebridge',
+    status: 'private',
+    note: 'Private repo. Demo and code walkthrough on request.',
+  },
+  {
+    name: 'Gitsong',
+    blurb:
+      'Paste a GitHub repo and hear its commit history as music. Every commit is a note, with a synced timeline, five styles and a CLI for local repos.',
+    stack: ['TypeScript', 'React', 'Web Audio', 'Tone.js', 'Cloudflare Pages Functions'],
+    href: 'https://sonify.pushkarsutar.in',
+    caseStudy: 'gitsong',
+    status: 'live',
+  },
+  {
     name: 'Broke Prod',
     blurb:
       'Learn from real outages and breaches: 53 incidents from cited postmortems, a step-by-step replay player, a "predict what breaks next" mode and quizzes.',

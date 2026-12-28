@@ -1,0 +1,37 @@
+---
+title: Gitsong
+summary: Every repo has a song. Paste a GitHub repository and hear its commit history as a short, calm piece of music, with a synced timeline.
+order: 11
+featured: false
+period: Dec 2026
+role: Personal project. Planned in milestones, then built with Claude Code.
+stack: [TypeScript, React, Vite, Web Audio, Tone.js, Cloudflare Pages Functions, Node.js CLI, Vitest, Playwright]
+metrics: [gitsong.styles]
+links:
+  - label: Try it
+    href: https://sonify.pushkarsutar.in
+note: Private repo. Code walkthrough on request.
+---
+
+## Problem
+
+A repository's history has a shape: bursts of work, quiet weeks, big refactors, small fixes. I wanted to hear it. Gitsong (which started out as "Sonify") turns that history into music.
+
+## What I built
+
+- **Any public GitHub repo**, by name or URL, with no login. It also supports GitHub sign-in for private repos.
+- **Every commit is a note**, sized by how much changed and voiced by the kind of files it touched (code, tests, docs, config), with a visual timeline that stays in sync.
+- **<Metric k="gitsong.styles" /> styles:** lo-fi, cinematic, chiptune, ambient and piano. The same repo always plays the same song.
+- **Share and export:** share links with a preview card for each repo, WAV and short video export, and a JSON export.
+- **A command-line tool** for local repos. It reads `git log` on your machine, uploads nothing, and has a `watch` mode that plays a short phrase whenever a commit lands.
+
+## How it works
+
+- **The composer is pure code** that turns commits into a score: chords, a melody, drums that come in gradually, a chorus at the busiest stretch, and a closing cadence. It's deterministic, down to a seeded reverb.
+- **Making it sound good without a human listening on every change:** rules keep the melody in key and away from harsh clashes with the chords, and the melody restates its opening motif to form a hook. Tests check these rules, and an offline audio harness in Chromium checks levels and tone for every style.
+- **Performance:** each note is its own small Web Audio graph. A general-purpose synth was about three times too slow for offline rendering.
+- **GitHub limits:** without a token, it measures a sample of commits and estimates the rest, and the interface marks the estimates. A small server function adds GitHub sign-in and a shared token.
+
+## My role
+
+Everything: the idea, the music engine and the code. I planned it in milestones first, then built it with Claude Code.

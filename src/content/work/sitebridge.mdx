@@ -1,0 +1,48 @@
+---
+title: SiteBridge
+summary: Turns any website into an API for AI agents. Claude learns a task once in a real browser, then it replays with no LLM and heals itself when the site changes.
+order: 10
+featured: false
+period: Dec 2026
+role: Personal project. Planned in milestones, then built with Claude Code.
+stack: [TypeScript, Node.js, Playwright, Claude Agent SDK, Anthropic API, MCP, Fastify, SQLite, React, Vite, Vitest]
+metrics: [sitebridge.llm, sitebridge.healed]
+note: Private repo, runs locally. Demo and code walkthrough on request.
+---
+
+## Problem
+
+Most websites have no API. An agent can drive a browser through them, but doing that with an LLM on every call is slow, expensive and unpredictable. I wanted the agent to work out a task once and then repeat it reliably, like a normal API.
+
+## What I built
+
+You give SiteBridge a URL and a goal in plain words, like "order a book" or "book a doctor's appointment".
+
+- **Learn once:** an LLM agent drives a real Chromium browser through the task. SiteBridge records it as a **skill**, with typed inputs (JSON Schema), several fallback locators for each element, waits, markers on the steps that commit something, and rules for extracting the output.
+- **Replay without an LLM:** every later call is a deterministic replay. It returns JSON plus a screenshot of each step.
+- **Heal when the site changes:** if a step breaks, the healer gives Claude the step's intent, a DOM snapshot and a screenshot. Claude repairs the step, and SiteBridge saves a new skill version with a diff.
+- **Use it from agents:** each skill is a **REST endpoint** (API keys, usage metering) and an **MCP tool** over Streamable HTTP and stdio, so Claude Code and Claude Desktop can call it directly.
+- **A dashboard** to watch learning live, run skills, approve runs, compare versions and manage keys and secrets.
+
+## Safety
+
+An agent that can place orders needs guard rails, so they were part of the design from the start.
+
+- Steps with side effects (orders, bookings, submissions) can require **human approval** on every run, or stop early in a dry run. An agent can't approve its own run.
+- Secrets such as portal passwords are **encrypted at rest**, scoped to one site, never shown to the LLM and masked in logs.
+- It respects robots.txt and per-site rate limits. It detects CAPTCHAs and bot protection and reports them; it never bypasses them.
+- API keys are stored hashed.
+
+## Results
+
+I tested it end to end on three demo sites I built for it: a bookshop, a clinic's appointment booking, and a permits portal with a login, a four-step form and a file upload. Each site also has a redesigned version with new text, new layout and a cookie-consent overlay. The run used real Claude and real Chromium; nothing was mocked.
+
+- Learned skills ran with new inputs over REST and MCP, with <Metric k="sitebridge.llm" /> LLM calls. Each run took a few seconds.
+- After the redesign, the healer repaired <Metric k="sitebridge.healed" /> sites automatically, and the repaired skills replayed with no LLM.
+- The approval gate stopped every run before its side-effect step.
+
+The real run also found two bugs that my offline tests had missed: a learned shortcut that wouldn't work for other inputs, and a repair that could click the wrong item in a repeated list. I fixed both and re-ran the demo.
+
+## My role
+
+Everything: the plan, the decisions and the code. I broke the work into milestones first, then built it with Claude Code.
